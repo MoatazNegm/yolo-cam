@@ -1,0 +1,58 @@
+name: yolo-cam
+services:
+  detector:
+    build:
+      context: ./detector
+      target: runtime
+    image: yolo-cam-detector:latest
+    container_name: yolo-cam-detector
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 2g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - yolo-data:/data:ro   # custom model registry (read-only): /data/models/active.json
+    networks: [internal]
+  trainer:
+    build:
+      context: ./trainer
+      target: runtime
+    image: yolo-cam-trainer:latest
+    container_name: yolo-cam-trainer
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 4g
+    cpus: 6.0
+    environment:
+      TORCH_THREADS: "6"
+    volumes:
+      - yolo-data:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal]
+  gateway:
+    build:
+      context: ./gateway
+    image: yolo-cam-gateway:latest
+    container_name: yolo-cam-gateway
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/data, /config, /tmp]
+    depends_on:
+      detector:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PORT:-18080}:8080"
+    user: "10001:10001"
+    mem_limit: 256m
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]   # caddy binary carries this file capability; exec fails without it in the bounding set
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal]
+networks:
+  internal: {}
+volumes:
+  yolo-data: {}

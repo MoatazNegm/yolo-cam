@@ -1,0 +1,12 @@
+# local runtime config (random port is written here by up.ps1 / up.sh)
+.env
+# python / node / test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
