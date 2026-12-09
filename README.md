@@ -64,5 +64,7 @@ Record an object, click once to outline it, let SAM2 label the rest, train local
 `skills/yolo-cam-train/SKILL.md` is the project skill used while building the Train feature (architecture, file map, rebuild rules, pitfalls). To use it, copy the folder into your agent's skills directory.
 
 ## Licensing note
-The detector/trainer images install [Ultralytics](https://github.com/ultralytics/ultralytics) (AGPL-3.0) and download Ultralytics/SAM2 model weights at build time, each under its own license. Review those licenses before distributing images or publishing this repo publicly. No license has been chosen for this repo's own code yet.
+This project's own code is released under the [MIT License](LICENSE).
+
+The detector and trainer images install [Ultralytics](https://github.com/ultralytics/ultralytics) (AGPL-3.0) and download Ultralytics and SAM2 model weights at build time. Those components keep their own licenses and are not covered by the MIT license above. Review them before redistributing the images.
 
